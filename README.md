@@ -46,6 +46,9 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**2.3**
+- Bildirim modu seçilebilir: **Anlık** (sabit bildirimi gizlenebilir) ya da sabit bildirimsiz **15 dakikada bir** kontrol.
+
 **2.2**
 - Yeni e-posta bildirimleri (IMAP IDLE ile anlık).
 - Ana parola ilk açılışta sorulmaz, Ayarlar'dan açılır.
