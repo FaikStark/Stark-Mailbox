@@ -3,7 +3,7 @@ IMAP/SMTP e-posta istemcisi. Arayüz tamamen yerel (native) Android bileşenleri
 
 ## Hesap ekleme
 Hesap ekle ekranında sağlayıcı olarak **Starkforge**, Gmail, Yandex, iCloud veya Diğer (elle) seçilir.
-Starkforge: sunucu `venus.hostingdunyam.net`, IMAP 993, SMTP 465; kullanıcı adı ve şifre e-posta hesabınınkidir.
+Starkforge: kullanıcı adı ve şifre e-posta hesabınınkidir.
 
 ## APK indirme
 Kod GitHub'a gönderilince **Actions > APK** iş akışını çalıştır. Bitince sayfadaki `stark-apk` dosyasını indir, zip'i aç, APK'yı kur.
