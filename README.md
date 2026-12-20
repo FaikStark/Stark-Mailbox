@@ -68,6 +68,9 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**2.5**
+- Varsayılan bildirim modu 15 dakikada bir kontrol oldu (sabit bildirimsiz, daha kararlı). Anlık mod Ayarlar'dan isteğe bağlı açılır.
+
 **2.4**
 - Arka plan bildirim servisi çökmelere karşı sağlamlaştırıldı.
 - Uygulama beklenmedik şekilde kapanırsa sonraki açılışta hata kaydı gösterilir ve kopyalanabilir.
