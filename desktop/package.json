@@ -1,0 +1,40 @@
+{
+  "name": "stark-mail",
+  "version": "1.0.0",
+  "description": "Stark Mail masaüstü uygulaması",
+  "main": "src/main.js",
+  "author": "Starkforge",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js",
+    "dist": "electron-builder --win nsis dir --publish never"
+  },
+  "dependencies": {
+    "imapflow": "^1.0.0",
+    "mailparser": "^3.0.0",
+    "nodemailer": "^6.9.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "site.starkforge.mail",
+    "productName": "Stark Mail",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "forceCodeSigning": false,
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": ["nsis", "dir"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Stark-Mail-Kurulum.exe",
+      "shortcutName": "Stark Mail"
+    }
+  }
+}

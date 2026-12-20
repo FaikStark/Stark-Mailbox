@@ -2,7 +2,7 @@
 
 # Stark Mail
 
-**Starkforge'un kendi e-posta ekosistemi: web, mobil, tek tasarım dili.**
+**Starkforge'un kendi e-posta ekosistemi: Android, Windows ve USB'den çalışan sürüm, tek tasarım dili.**
 
 Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
@@ -13,6 +13,8 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 ## Özellikler
 
 - **Birden çok hesap, tek gelen kutusu.** Starkforge, Gmail, Yandex, iCloud ya da kendi posta sunucun.
+- **Windows masaüstü uygulaması.** Kurulumlu sürüm ya da USB belleğe kurup her bilgisayarda aç.
+- **USB kurulum sihirbazı.** Birkaç tıkla programı USB'ye kopyalar; hesapların kopyalanmaz.
 - **Gerçek yerel Android uygulaması.** Web sarmalayıcı değil: ekranlar Android bileşenleriyle çizilir, yalnızca mail gövdesi güvenli bir görüntüleyicide açılır.
 - **Anlık bildirim.** Yeni e-posta gelince, uygulama kapalıyken bile haber verir.
 - **Hızlı eşitleme.** Gönderdiğin, sildiğin ya da okuduğun mail diğer klasörlerde de hemen güncellenir.
@@ -37,14 +39,38 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 > Bu bir hata ayıklama (debug) APK'sıdır. İmza her derlemede değiştiği için yeni sürümü kurmadan önce eskisini kaldırman gerekir.
 
+## Windows sürümünü edinmek
+
+1. **Actions** sekmesinden **Desktop**'ı seç, **Run workflow** düğmesine bas.
+2. İş bitince **Stark-Mail-Kurulum** (kurulum dosyası) ve **Stark-Mail-Tasinabilir** (USB için hazır klasör) çıktılarını indir.
+3. `Stark-Mail-Kurulum.exe` ile kur.
+
+> Uygulama imzasızdır; Windows ilk açılışta "Bilinmeyen yayımcı" uyarısı gösterebilir. **Daha fazla bilgi → Yine de çalıştır** ile devam edebilirsin.
+
+### USB kurulum sihirbazı
+
+1. Kurulu Stark Mail'de **Ayarlar → USB'ye kur…** seç.
+2. USB belleği seç (ya da bir klasör göster), bilgileri onayla.
+3. Kopyalama bitince USB'deki `StarkMail` klasöründen `Stark Mail.exe` ile aç.
+
+- Sihirbaz yalnızca ana programdan çalışır, USB sürümünde görünmez.
+- Hesap ve parola bilgilerin USB'ye **kopyalanmaz**. USB'de ilk açılışta yeni bir ana parola belirlersin; hesaplar o USB'de şifreli kalır.
+- USB sürümünde ana parola zorunludur, çünkü cihaz anahtarı başka bilgisayara taşınamaz.
+
 ## Depo içeriği
 
 | Dosya | Açıklama |
 | --- | --- |
 | `stark-android.zip` | Android uygulamasının kaynak kodu |
 | `.github/workflows/build.yml` | APK'yı derleyen GitHub Actions iş akışı |
+| `desktop/` | Windows uygulamasının kaynak kodu (Electron) ve USB sihirbazı |
+| `.github/workflows/desktop.yml` | Windows kurulum dosyasını ve taşınabilir sürümü derleyen iş akışı |
 
 ## Sürüm notları
+
+**Windows 1.0**
+- İlk masaüstü sürümü: çoklu hesap, anlık bildirim, arama, ekler, yanıtla / ilet.
+- USB kurulum sihirbazı ve taşınabilir sürüm.
 
 **2.3**
 - Bildirim modu seçilebilir: **Anlık** (sabit bildirimi gizlenebilir) ya da sabit bildirimsiz **15 dakikada bir** kontrol.

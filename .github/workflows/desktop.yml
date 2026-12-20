@@ -1,0 +1,45 @@
+name: Desktop
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bağımlılıkları kur
+        run: npm install --no-audit --no-fund
+
+      - name: Testler
+        run: node test/run.js
+
+      - name: Derle
+        run: npx electron-builder --win nsis dir --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Taşınabilir sürümü hazırla
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ../out | Out-Null
+          Copy-Item "dist/Stark-Mail-Kurulum.exe" "../out/Stark-Mail-Kurulum.exe"
+          Compress-Archive -Path "dist/win-unpacked/*" -DestinationPath "../out/Stark-Mail-Tasinabilir.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stark-Mail-Kurulum
+          path: out/Stark-Mail-Kurulum.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stark-Mail-Tasinabilir
+          path: out/Stark-Mail-Tasinabilir.zip
