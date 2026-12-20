@@ -41,7 +41,7 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Windows sürümünü edinmek
 
-1. **Actions** sekmesinden **Desktop**'ı seç, **Run workflow** düğmesine bas.
+1. **Actions** sekmesinden **Windows**'ı seç, **Run workflow** düğmesine bas.
 2. İş bitince **Stark-Mail-Kurulum** (kurulum dosyası) ve **Stark-Mail-Tasinabilir** (USB için hazır klasör) çıktılarını indir.
 3. `Stark-Mail-Kurulum.exe` ile kur.
 
