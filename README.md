@@ -68,6 +68,10 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**2.4**
+- Arka plan bildirim servisi çökmelere karşı sağlamlaştırıldı.
+- Uygulama beklenmedik şekilde kapanırsa sonraki açılışta hata kaydı gösterilir ve kopyalanabilir.
+
 **Windows 1.0**
 - İlk masaüstü sürümü: çoklu hesap, anlık bildirim, arama, ekler, yanıtla / ilet.
 - USB kurulum sihirbazı ve taşınabilir sürüm.
