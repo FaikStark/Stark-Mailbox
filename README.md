@@ -68,6 +68,9 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**2.7**
+- Açılışta hata olursa uygulama kapanmak yerine hata metnini gösterir ve kopyalatır.
+
 **2.6**
 - Sabit bildirimsiz mod artık yaklaşık **5 dakikada bir** kontrol eder.
 
