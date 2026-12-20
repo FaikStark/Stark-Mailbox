@@ -68,8 +68,11 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**2.6**
+- Sabit bildirimsiz mod artık yaklaşık **5 dakikada bir** kontrol eder.
+
 **2.5**
-- Varsayılan bildirim modu 15 dakikada bir kontrol oldu (sabit bildirimsiz, daha kararlı). Anlık mod Ayarlar'dan isteğe bağlı açılır.
+- Varsayılan bildirim modu periyodik kontrol oldu (sabit bildirimsiz, daha kararlı). Anlık mod Ayarlar'dan isteğe bağlı açılır.
 
 **2.4**
 - Arka plan bildirim servisi çökmelere karşı sağlamlaştırıldı.
