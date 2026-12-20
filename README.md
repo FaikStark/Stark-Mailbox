@@ -68,6 +68,9 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**2.8**
+- Açılışta çökmeye yol açan hata düzeltildi (arka plan kontrol işi manifestte tanımlı değildi).
+
 **2.7**
 - Açılışta hata olursa uygulama kapanmak yerine hata metnini gösterir ve kopyalatır.
 
