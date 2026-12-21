@@ -10,6 +10,21 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ---
 
+## İndir
+
+GitHub hesabı ya da Actions gerekmez (depo herkese açıksa):
+
+| Platform | İndirme |
+|---|---|
+| Android | [Stark-Mail.apk](https://github.com/FaikStark/stark-mailbox/releases/download/android/Stark-Mail.apk) |
+| Windows (kurulum) | [Stark-Mail-Kurulum.exe](https://github.com/FaikStark/stark-mailbox/releases/download/windows/Stark-Mail-Kurulum.exe) |
+| USB'ye kur | [Stark-Mail-USB-Kurulum.exe](https://github.com/FaikStark/stark-mailbox/releases/download/windows/Stark-Mail-USB-Kurulum.exe) |
+| Windows (taşınabilir zip) | [Stark-Mail-Tasinabilir.zip](https://github.com/FaikStark/stark-mailbox/releases/download/windows/Stark-Mail-Tasinabilir.zip) |
+
+Tüm sürümler: [Releases](https://github.com/FaikStark/stark-mailbox/releases)
+
+---
+
 ## Özellikler
 
 - **Birden çok hesap, tek gelen kutusu.** Starkforge, Gmail, Yandex, iCloud ya da kendi posta sunucun.

@@ -3,6 +3,9 @@ name: Windows
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -54,3 +57,12 @@ jobs:
         with:
           name: Stark-Mail-USB-Kurulum
           path: out/Stark-Mail-USB-Kurulum.exe
+
+      - name: Releases'e yükle
+        shell: bash
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete windows --cleanup-tag -y || true
+          gh release create windows out/Stark-Mail-Kurulum.exe out/Stark-Mail-USB-Kurulum.exe out/Stark-Mail-Tasinabilir.zip --title "Stark Mail - Windows" --notes "En son Windows derlemesi: Kurulum.exe (normal kurulum), USB-Kurulum.exe (USB belleğe kurar), Tasinabilir.zip (zip'ten çıkarıp çalıştır)." --latest=false --target "$GITHUB_SHA"

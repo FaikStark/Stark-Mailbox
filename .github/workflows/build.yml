@@ -1,5 +1,7 @@
 name: APK
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,3 +21,9 @@ jobs:
         with:
           name: Stark-Mail
           path: out/Stark-Mail.apk
+      - name: Releases'e yükle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete android --cleanup-tag -y || true
+          gh release create android out/Stark-Mail.apk --title "Stark Mail - Android (APK)" --notes "En son Android derlemesi. APK'yı indirip telefonda aç; eski sürüm kuruluysa önce kaldır." --latest=false --target "$GITHUB_SHA"
