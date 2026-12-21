@@ -68,6 +68,15 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**2.9**
+- Koyu temada mail gövdesi siyah zeminde, açık yazıyla gösterilir (Ayarlar'dan kapatılabilir).
+- Gelen kutusunda sola kaydır: sil, sağa kaydır: arşivle. İkisinde de 5 saniye "Geri al".
+- Göndermeden önce 6 saniye "Geri al"; gönderim başarısız olursa mail kaybolmaz, yazma ekranı geri açılır.
+- Zamanlanmış gönderme (1 saat sonra, bu akşam, yarın sabah ya da istediğin tarih/saat) ve zamanlanmışları iptal etme.
+- Gelen kutusunda Tümü / Okunmamış / Yıldızlı / Ekli filtreleri.
+- Parmak iziyle (ya da ekran kilidiyle) uygulama kilidi.
+- Hesap yedeği: hesapları parolayla şifreli dosyaya yedekle, yeni telefonda geri yükle.
+
 **2.8**
 - Açılışta çökmeye yol açan hata düzeltildi (arka plan kontrol işi manifestte tanımlı değildi).
 
