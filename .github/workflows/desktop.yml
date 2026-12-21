@@ -27,11 +27,17 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
+      - name: USB kurulum exe'sini derle
+        run: npx electron-builder --win --config build-usb.json --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
       - name: Taşınabilir sürümü hazırla
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path ../out | Out-Null
           Copy-Item "dist/Stark-Mail-Kurulum.exe" "../out/Stark-Mail-Kurulum.exe"
+          Copy-Item "dist-usb/Stark-Mail-USB-Kurulum.exe" "../out/Stark-Mail-USB-Kurulum.exe"
           Compress-Archive -Path "dist/win-unpacked/*" -DestinationPath "../out/Stark-Mail-Tasinabilir.zip"
 
       - uses: actions/upload-artifact@v4
@@ -43,3 +49,8 @@ jobs:
         with:
           name: Stark-Mail-Tasinabilir
           path: out/Stark-Mail-Tasinabilir.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stark-Mail-USB-Kurulum
+          path: out/Stark-Mail-USB-Kurulum.exe

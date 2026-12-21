@@ -9,7 +9,8 @@
   "scripts": {
     "start": "electron .",
     "test": "node test/run.js",
-    "dist": "electron-builder --win nsis dir --publish never"
+    "dist": "electron-builder --win nsis dir --publish never",
+    "dist-usb": "electron-builder --win --config build-usb.json --publish never"
   },
   "dependencies": {
     "imapflow": "^1.0.0",

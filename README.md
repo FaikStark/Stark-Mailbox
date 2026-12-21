@@ -68,6 +68,11 @@ Birden çok hesabı tek yerde topla, hızlı oku, güvenle sakla.
 
 ## Sürüm notları
 
+**Windows 1.1**
+- USB kurulumundaki "app.asar yok" hatası giderildi (gerçek dosya kopyalanıyor, kopya sonrası boyut doğrulaması var).
+- Yeni: `Stark-Mail-USB-Kurulum.exe` (Actions → Windows → artifact "Stark-Mail-USB-Kurulum"). Aç, USB'yi seç, "USB'ye kur".
+- Okul/iş ağlarında bağlantı: 993 engelliyse otomatik 143, 465 engelliyse otomatik 587 denenir; zaman aşımı kısaldı; hata mesajı nedeni açıklar.
+
 **2.9**
 - Koyu temada mail gövdesi siyah zeminde, açık yazıyla gösterilir (Ayarlar'dan kapatılabilir).
 - Gelen kutusunda sola kaydır: sil, sağa kaydır: arşivle. İkisinde de 5 saniye "Geri al".

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Stark Mail USB Kurulum</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.drive{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--bg3)}
+.drive.on{border-color:var(--sil)}
+.bar{height:8px;border-radius:6px;background:var(--bg3);overflow:hidden;margin:16px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#eceef3,#aeb2bd);transition:width .15s}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="center"><div class="card" id="card" style="width:480px"></div></div>
+<script src="setup.js"></script>
+</body>
+</html>

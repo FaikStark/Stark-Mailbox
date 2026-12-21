@@ -1,5 +1,8 @@
 'use strict';
-const fs = require('fs');
+// Electron'da normal 'fs' app.asar dosyasını klasör gibi görür ve içindeki sanal dosyaları kopyalatır
+// (USB'de gerçek app.asar oluşmaz -> "app.asar yok" hatası). Gerçek dosya için 'original-fs' kullanılır.
+let fs;
+try { fs = require('original-fs'); } catch { fs = require('fs'); }
 const path = require('path');
 const { execFile } = require('child_process');
 
@@ -91,7 +94,7 @@ async function install(srcDir, destRoot, onProgress) {
   if (inside(target, srcDir) || inside(srcDir, target)) throw new Error('Hedef, programın kendi klasörü olamaz');
   if (!fs.existsSync(destRoot)) throw new Error('Hedef sürücü bulunamadı');
 
-  const skip = (p, e) => ['data', 'portable.flag'].includes(path.basename(p)) && path.dirname(p) === srcDir;
+  const skip = (p) => (['data', 'portable.flag'].includes(path.basename(p)) && path.dirname(p) === srcDir) || path.basename(p) === 'usb-setup.flag';
   const files = walk(srcDir, skip);
   const total = files.reduce((s, f) => s + f.size, 0);
   try {
@@ -114,6 +117,13 @@ async function install(srcDir, destRoot, onProgress) {
       const now = Date.now();
       if (now - last > 120) { last = now; onProgress({ done, total, file: rel }); }
     });
+  }
+  // Doğrulama: her dosya hedefte aynı boyutta olmalı (özellikle resources/app.asar)
+  for (const f of files) {
+    const rel = path.relative(srcDir, f.path);
+    let sz = -1;
+    try { sz = fs.statSync(path.join(target, rel)).size; } catch { /* yok */ }
+    if (sz !== f.size) throw new Error('Kopyalama doğrulanamadı: ' + rel + ' (USB dolu ya da bellek hatalı olabilir)');
   }
   fs.mkdirSync(path.join(target, 'data'), { recursive: true });
   fs.writeFileSync(path.join(target, 'portable.flag'), 'Stark Mail taşınabilir kurulum\n');

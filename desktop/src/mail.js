@@ -8,15 +8,71 @@ const path = require('path');
 const PAGE = 50;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function imapConfig(a) {
+function imapConfig(a, port) {
+  const p = Number(port || a.imapPort);
   return {
     host: a.imapHost,
-    port: Number(a.imapPort),
-    secure: Number(a.imapPort) === 993,
+    port: p,
+    secure: p === 993,
     auth: { user: a.user, pass: a.password },
     logger: false,
+    connectionTimeout: 12000,
+    greetingTimeout: 12000,
     socketTimeout: 5 * 60 * 1000
   };
+}
+
+// Okul/iş ağları 993 ve 465'i engelleyip 143/587'yi açık bırakabilir: bağlanamazsak diğer porta geç.
+const NET_ERR = /ECONNREFUSED|ETIMEDOUT|ECONNRESET|EHOSTUNREACH|ENETUNREACH|ESOCKET|timed? ?out|socket|closed|ENOTFOUND|EAI_AGAIN/i;
+const isNetErr = (e) => !!e && !e.authenticationFailed && NET_ERR.test(String(e.code || '') + ' ' + String(e.message || ''));
+const imapPorts = (a) => { const p = Number(a.imapPort); return p === 993 ? [993, 143] : p === 143 ? [143, 993] : [p]; };
+const smtpPorts = (a) => { const p = Number(a.smtpPort); return p === 465 ? [465, 587] : p === 587 ? [587, 465] : [p]; };
+const good = new Map(); // host -> son çalışan port
+const ordered = (host, kind, ports) => {
+  const g = good.get(kind + host);
+  return g && ports.includes(g) ? [g, ...ports.filter((x) => x !== g)] : ports;
+};
+function smtpTransport(a, port) {
+  return nodemailer.createTransport({
+    host: a.smtpHost, port, secure: port === 465, requireTLS: port === 587,
+    auth: { user: a.user, pass: a.password },
+    connectionTimeout: 12000, greetingTimeout: 12000, socketTimeout: 60000
+  });
+}
+/** SMTP işlemini sırayla olası portlarda dener. */
+async function withSmtp(a, fn) {
+  let last;
+  for (const port of ordered(a.smtpHost, 'smtp', smtpPorts(a))) {
+    const t = smtpTransport(a, port);
+    try {
+      const r = await fn(t);
+      good.set('smtp' + a.smtpHost, port);
+      return r;
+    } catch (e) {
+      last = e;
+      if (!isNetErr(e)) throw e;
+    } finally { try { t.close(); } catch { /* kapalı */ } }
+  }
+  throw last;
+}
+/** Bağlı bir IMAP istemcisi açar; gerekirse 993 yerine 143 dener. */
+async function openImap(a, setup) {
+  let last;
+  for (const port of ordered(a.imapHost, 'imap', imapPorts(a))) {
+    const c = new ImapFlow(imapConfig(a, port));
+    c.on('error', () => {});
+    if (setup) setup(c);
+    try {
+      await c.connect();
+      good.set('imap' + a.imapHost, port);
+      return c;
+    } catch (e) {
+      last = e;
+      try { c.close(); } catch { /* kapalı */ }
+      if (!isNetErr(e)) throw e;
+    }
+  }
+  throw last;
 }
 
 function hasAttachment(node) {
@@ -53,10 +109,9 @@ class Mail {
     let c = this.clients.get(a.id);
     if (c && c.usable) return c;
     if (c) { try { c.close(); } catch { /* kapalı */ } }
-    c = new ImapFlow(imapConfig(a));
+    c = await openImap(a);
     c.on('error', () => { this.clients.delete(a.id); });
     c.on('close', () => { if (this.clients.get(a.id) === c) this.clients.delete(a.id); });
-    await c.connect();
     this.clients.set(a.id, c);
     return c;
   }
@@ -85,13 +140,9 @@ class Mail {
   }
 
   async test(a) {
-    const c = new ImapFlow(imapConfig(a));
-    c.on('error', () => {});
-    await c.connect();
+    const c = await openImap(a);
     await c.logout();
-    const t = nodemailer.createTransport({ host: a.smtpHost, port: Number(a.smtpPort), secure: Number(a.smtpPort) === 465, auth: { user: a.user, pass: a.password } });
-    await t.verify();
-    t.close();
+    await withSmtp(a, (t) => t.verify());
   }
 
   // ---- klasörler ----
@@ -238,8 +289,7 @@ class Mail {
 
   async send(a, d) {
     const opts = this.mailOptions(a, d);
-    const t = nodemailer.createTransport({ host: a.smtpHost, port: Number(a.smtpPort), secure: Number(a.smtpPort) === 465, auth: { user: a.user, pass: a.password } });
-    try { await t.sendMail(opts); } finally { t.close(); }
+    await withSmtp(a, (t) => t.sendMail(opts));
     // Gönderilenler'e kaydı arka planda yap; gönderme bitti sayılır.
     if (!/gmail\.com$/i.test(a.smtpHost)) {
       this.appendTo(a, '\\Sent', opts, '\\Seen').catch(() => {});
@@ -267,10 +317,8 @@ class Mail {
     (async () => {
       while (!st.stopped) {
         try {
-          const c = new ImapFlow(imapConfig(a));
-          c.on('error', () => {});
+          const c = await openImap(a, (x) => { st.client = x; });
           st.client = c;
-          await c.connect();
           const lock = await c.getMailboxLock('INBOX');
           try {
             c.on('exists', async (ev) => {

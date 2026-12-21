@@ -7,6 +7,9 @@ const { Vault } = require('./vault');
 const { Mail } = require('./mail');
 const usb = require('./usb');
 
+// ---- USB kurulum exe'si: resources/usb-setup.flag varsa yalnızca kurulum penceresi açılır ----
+const SETUP = app.isPackaged && fs.existsSync(path.join(process.resourcesPath, 'usb-setup.flag'));
+
 // ---- taşınabilir mod: exe'nin yanında portable.flag varsa her şey yanındaki data klasöründe ----
 const exeDir = app.isPackaged ? path.dirname(process.execPath) : path.join(__dirname, '..');
 const PORTABLE = app.isPackaged
@@ -58,9 +61,8 @@ const wrap = (fn) => async (_e, ...args) => {
 function friendly(e) {
   const m = (e && (e.responseText || e.message)) || String(e);
   if (e && e.authenticationFailed) return 'Giriş başarısız: e-posta veya parola hatalı';
-  if (/ENOTFOUND|EAI_AGAIN/.test(m)) return 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et';
-  if (/ETIMEDOUT|timeout/i.test(m)) return 'Bağlantı zaman aşımına uğradı';
-  if (/ECONNREFUSED/.test(m)) return 'Sunucu bağlantıyı reddetti';
+  if (/ENOTFOUND|EAI_AGAIN/.test(m)) return 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et. Okul/iş ağında alan adı engelli olabilir: VPN aç ya da web postayı kullan (starkforge.site)';
+  if (/ETIMEDOUT|timed? ?out|ECONNREFUSED|ECONNRESET|EHOSTUNREACH|ENETUNREACH|ESOCKET/i.test(m)) return 'Sunucuya bağlanılamadı. Bu ağ (okul/iş) e-posta portlarını (993, 143, 465, 587) engelliyor olabilir. Çözüm: VPN aç ya da tarayıcıdan web postayı kullan (starkforge.site)';
   return m;
 }
 
@@ -90,17 +92,17 @@ function showWindow() {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1280, height: 820, minWidth: 900, minHeight: 600,
+    width: SETUP ? 560 : 1280, height: SETUP ? 640 : 820, minWidth: SETUP ? 480 : 900, minHeight: SETUP ? 560 : 600,
     backgroundColor: '#0a0a0c', title: 'Stark Mail', autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'assets', 'icon.ico'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false }
   });
   Menu.setApplicationMenu(null);
-  win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+  win.loadFile(path.join(__dirname, 'renderer', SETUP ? 'setup.html' : 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => { openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); openExternal(url); } });
   win.on('close', (e) => {
-    if (!quitting && tray && settings.notify && vault.unlocked()) { e.preventDefault(); win.hide(); }
+    if (!SETUP && !quitting && tray && settings.notify && vault.unlocked()) { e.preventDefault(); win.hide(); }
   });
 }
 
@@ -129,6 +131,7 @@ app.whenReady().then(() => {
   require('electron').session.defaultSession.webRequest.onHeadersReceived((d, cb) => {
     cb({ responseHeaders: { ...d.responseHeaders, 'Content-Security-Policy': ["default-src 'self'; img-src 'self' file: data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' about:"] } });
   });
+  if (SETUP) { createWindow(); return; }
   createWindow();
   createTray();
   if (vault.isSetup() && vault.passwordless()) {

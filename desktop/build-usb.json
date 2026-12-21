@@ -1,0 +1,28 @@
+{
+  "appId": "site.starkforge.mail.usb",
+  "productName": "Stark Mail",
+  "directories": {
+    "output": "dist-usb"
+  },
+  "files": [
+    "src/**/*",
+    "assets/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "usb-setup.flag",
+      "to": "usb-setup.flag"
+    }
+  ],
+  "forceCodeSigning": false,
+  "win": {
+    "icon": "assets/icon.ico",
+    "target": [
+      "portable"
+    ]
+  },
+  "portable": {
+    "artifactName": "Stark-Mail-USB-Kurulum.exe"
+  }
+}
