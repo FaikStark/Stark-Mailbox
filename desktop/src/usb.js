@@ -106,6 +106,9 @@ async function install(srcDir, destRoot, onProgress) {
   } catch (e) { if (/yeterli yer/.test(e.message)) throw e; }
 
   fs.mkdirSync(target, { recursive: true });
+  // Eski/bozuk kurulumdan kalan program dosyalarını (ör. app.asar yerine oluşmuş klasör) temizle.
+  // Kullanıcı verisi olan "data" klasörüne dokunulmaz.
+  try { fs.rmSync(path.join(target, 'resources'), { recursive: true, force: true }); } catch { /* yoksa sorun değil */ }
   let done = 0;
   let last = 0;
   for (const f of files) {
